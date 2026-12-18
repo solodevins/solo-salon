@@ -1,0 +1,11 @@
+node_modules/
+.env*
+*.key
+*.log
+token.txt
+*.zip
+*.docx
+*.pdf
+runtime/
+.DS_Store
+Thumbs.db

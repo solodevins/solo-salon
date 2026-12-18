@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOLO • Стрижки в Самаре</title>
+<link rel="icon" href="images/avatar.jpg"><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4efe6;color:#243c32;font:16px/1.45 Arial}
+main{max-width:980px;margin:5vh auto;padding:24px;display:grid;grid-template-columns:42% 1fr;gap:40px}
+aside img{width:100%;border-radius:170px 170px 8px 8px}
+h1{font:46px/1 Georgia;margin:22px 0}
+a{color:#335947}
+section{padding:24px;background:white;border-radius:20px;box-shadow:0 12px 50px #513c2010}
+header{font-weight:bold;padding-bottom:14px;border-bottom:1px solid #ddd}
+#chat{height:430px;overflow:auto;padding-right:6px}
+article{background:#f5f3ed;white-space:pre-line;padding:14px;border-radius:15px;margin:14px 0;width:fit-content}
+article img{display:block;width:178px;border-radius:10px;margin-bottom:8px}
+.user{background:#254839;color:white;margin-left:auto}
+button,input{font:inherit;border:1px solid #a2b3a5;border-radius:18px;padding:8px 13px;background:white;color:#254839}
+button{cursor:pointer}
+button:hover,form button{background:#254839;color:white}
+nav,form{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+input{flex:1;min-width:120px}
+@media(max-width:740px){main{display:block;padding:10px;margin:0}aside img,aside p{display:none}h1{font-size:30px}section{padding:14px}#chat{height:46vh}}
+</style>
+<main><aside><img src="images/10.jpg" alt="Визуализация салона"><h1>SOLO · Самара</h1>
+<p>Сравните стрижки и узнайте, когда работает мастер. Цены и графики демонстрационные, изображения созданы с помощью ИИ.</p>
+<a href="https://t.me/salonso1o_bot" target="_blank" rel="noopener">Открыть в Telegram ↗</a>　<a href="https://samara.chio-chio.ru/" target="_blank" rel="noopener">Сайт сети и запись ↗</a></aside>
+<section><header>Помощник по подбору стрижки</header>
+<div id="chat" aria-live="polite"></div><nav></nav>
+<form><input aria-label="Запрос" placeholder="Например, каре" required><button>Отправить</button></form></section></main>
+<script src="dialog.js"></script>
+<script>
+const chat = document.querySelector('#chat')
+const nav = document.querySelector('nav')
+const input = document.querySelector('input')
+function show(query) {
+  if (query) {
+    const user = document.createElement('article')
+    user.className = 'user'
+    user.textContent = query
+    chat.append(user)
+  }
+  const result = reply(query || '/start')
+  const card = document.createElement('article')
+  card.textContent = result.text
+  if (result.photo !== undefined) {
+    const image = new Image(178,178)
+    image.src = 'images/'+result.photo+'.jpg'
+    image.alt = result.text.split('\n')[0]
+    card.prepend(image)
+  }
+  if (result.link) {
+    const link = document.createElement('a')
+    link.href = result.link
+    link.target = '_blank'
+    link.rel = 'noopener'
+    link.textContent = result.link === map ? 'Открыть карту ↗' : 'Перейти на сайт ↗'
+    card.append(document.createElement('br'),link)
+  }
+  chat.append(card)
+  nav.replaceChildren()
+  for (const label of result.buttons) {
+    const button = document.createElement('button')
+    button.textContent = label
+    button.onclick = () => show(label)
+    nav.append(button)
+  }
+  chat.scrollTop = chat.scrollHeight
+}
+document.querySelector('form').onsubmit = event => {
+  event.preventDefault()
+  if (input.value.trim()) show(input.value)
+  input.value = ''
+}
+show()
+</script></html>
