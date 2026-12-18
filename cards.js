@@ -19,13 +19,13 @@ function render(input) {
     return card('<b>Наши мастера</b>\n\nВыберите зал, чтобы посмотреть график и опыт мастеров.',[halls.map(h=>button(h,'Мастера · '+h)),[home]])
   if (key.toLowerCase()==='подбор')
     return card('<b>✦  Подбор стрижки</b>\n\nНапишите желаемую длину, зал и максимальную цену в рублях. Можно указать только один параметр.\n\n<b>Попробуйте готовый запрос</b>',[...result.buttons.slice(0,-1).map(t=>[button(t)]),[home]])
+  if (/запис|телефон|контакт/.test(key.toLowerCase()))
+    return card('<b>Запись на стрижку</b>\n\n'+result.text,[[location,home]])
   if (result.link) {
     const link = text => ({text,url:result.link,style:'primary'})
     if (result.link.includes('yandex.ru'))
       return card('<b>📍 Как добраться</b>\n\n'+result.text,[[link('Открыть Яндекс Карты')],[book,home]])
-    if (result.photo===10)
-      return card('<b>О салоне  ·  Самара</b>\n\nМужские и женские стрижки в Самаре. Запись через сайт «Чио Чио».\n\n'+reply('адрес').text+'\n<i>Интерьер создан с помощью ИИ.</i>',[[link('Сайт «Чио Чио»')],[location,book],[home]])
-    return card('<b>Запись на стрижку</b>\n\nВыберите филиал на сайте сети и уточните цену и свободное время.\n\nСправочная «Чио Чио»\n<b>8 800 600-65-16</b>',[[link('Перейти к записи ↗')],[location,home]])
+    return card(result.text,[[link('Сайт SOLO ↗')],[location,book],[home]])
   }
   const master = staff.find(m=>m.name.toLowerCase()===query)
   if (master)

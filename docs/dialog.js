@@ -1,4 +1,4 @@
-const site = 'https://samara.chio-chio.ru/'
+const site = 'https://solodevins.github.io/solo-salon/'
 const address = 'Самара, ул. Георгия Димитрова, 1А'
 const map = 'https://yandex.ru/maps/51/samara/?text=' + encodeURIComponent(address)
 const halls = ['Мужской зал', 'Женский зал']
@@ -44,9 +44,9 @@ function reply(input) {
     return answer('Укажите зал, длину и бюджет в рублях. Любой параметр можно пропустить.', ['Мужские до 800','Женские длинные','Короткие до 900'])
   if (/добрат|адрес|карт|проезд/.test(q)) return answer(address,[],undefined,map)
   if (/запис|телефон|контакт/.test(q))
-    return answer('Запись через сайт Чио Чио. Выберите филиал и уточните время и цену. Справочная сети 8 800 600-65-16.',[],undefined,site)
+    return answer('Уточните стоимость и свободное время по телефону справочной.\n\n8 800 600-65-16',['Как добраться?'])
   if (/салон|сайт/.test(q))
-    return answer('Чио Чио • Самара\nМужские и женские стрижки. Интерьер сгенерирован.', ['Запись','Как добраться?'],10,site)
+    return answer('SOLO • Самара\nМужские и женские стрижки.\n\n'+address, ['Запись','Как добраться?'],10,site)
   for (const hall of halls) {
     if (q === hall.toLowerCase())
       return answer(hall + ' • выберите раздел', ['Мастера · '+hall,'Стрижки · '+hall])

@@ -23,8 +23,8 @@ input{flex:1;min-width:120px}
 @media(max-width:740px){main{display:block;padding:10px;margin:0}aside img,aside p{display:none}h1{font-size:30px}section{padding:14px}#chat{height:46vh}}
 </style>
 <main><aside><img src="images/10.jpg" alt="Визуализация салона"><h1>SOLO · Самара</h1>
-<p>Сравните стрижки и узнайте, когда работает мастер. Цены и графики демонстрационные, изображения созданы с помощью ИИ.</p>
-<a href="https://t.me/salonso1o_bot" target="_blank" rel="noopener">Открыть в Telegram ↗</a>　<a href="https://samara.chio-chio.ru/" target="_blank" rel="noopener">Сайт сети и запись ↗</a></aside>
+<p>Сравните стрижки и узнайте, когда работает мастер. Цены и графики демонстрационные.</p>
+<a href="https://t.me/salonso1o_bot" target="_blank" rel="noopener">Открыть в Telegram ↗</a></aside>
 <section><header>Помощник по подбору стрижки</header>
 <div id="chat" aria-live="polite"></div><nav></nav>
 <form><input aria-label="Запрос" placeholder="Например, каре" required><button>Отправить</button></form></section></main>
@@ -49,7 +49,7 @@ function show(query) {
     image.alt = result.text.split('\n')[0]
     card.prepend(image)
   }
-  if (result.link) {
+  if (result.link && result.link !== site) {
     const link = document.createElement('a')
     link.href = result.link
     link.target = '_blank'

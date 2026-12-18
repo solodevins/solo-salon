@@ -23,8 +23,10 @@ async function test() {
   }
   await send({chat,text:'О салоне'},mock)
   assert.equal(calls.at(-1).method,'sendPhoto')
+  assert(calls.at(-1).data.reply_markup.includes('https://solodevins.github.io/solo-salon/'))
   await send({chat,text:'Запись'},mock)
-  assert(calls.at(-1).data.reply_markup.includes('https://samara.'))
+  assert(calls.at(-1).data.caption.includes('8 800 600-65-16'))
+  assert(!calls.at(-1).data.reply_markup.includes('https://'))
   assert(reply('Как добраться?').link.includes('yandex.ru'))
   await send({chat,text:'Каре'},async (method,data)=>{
     if (method==='sendPhoto') throw Error()
