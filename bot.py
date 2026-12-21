@@ -2,13 +2,16 @@
 import json
 import os
 import secrets
+import sqlite3
 import time
 from html import escape
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from docs.dialog import BOOK, FIND, buttons, reply
+from docs.dialog import BOOK, FIND, buttons
+from booking import process
+from database import initialize
 
 IMAGES = Path(__file__).parent / "docs" / "images"
 PHOTO_IDS = {}
@@ -51,8 +54,7 @@ def keyboard(rows):
     return {"inline_keyboard": result}
 
 
-def send(chat_id, text, message_id=None, call=api):
-    view = reply(text)
+def send(chat_id, view, message_id=None, call=api):
     caption = "<b>" + escape(view["title"]) + "</b>\n\n" + escape(view["body"])
     base = dict(chat_id=chat_id, reply_markup=keyboard(view["rows"]))
     index = view["photo"]
@@ -78,7 +80,7 @@ def send(chat_id, text, message_id=None, call=api):
             return
         PHOTO_IDS.pop(index, None)
         if message_id:
-            return send(chat_id, text, call=call)
+            return send(chat_id, view, call=call)
     except FileNotFoundError:
         pass
     base.pop("image", None)
@@ -99,13 +101,17 @@ def handle(update, call=api):
         message = update.get("message", {})
         text = message.get("text")
     chat = message.get("chat", {})
-    if text and chat.get("type") == "private":
-        send(chat["id"], text, message.get("message_id") if callback else None, call)
+    user = (callback or message).get("from", {})
+    if chat.get("type") != "private" or user.get("id") != chat.get("id"):
+        return
+    view = process(user, text or "/start", bool(callback))
+    send(chat["id"], view, message.get("message_id") if callback else None, call)
 
 
 def run():
     if not os.getenv("BOT_TOKEN"):
         raise SystemExit("Set BOT_TOKEN before starting the bot")
+    initialize()
     offset = 0
     while True:
         try:
@@ -122,6 +128,9 @@ def run():
             if error.code in (401, 409):
                 raise SystemExit(f"Telegram HTTP {error.code}: check token or duplicate process")
             print("Telegram HTTP", error.code, flush=True)
+            time.sleep(5)
+        except sqlite3.OperationalError:
+            print("Database unavailable. Retrying in 5 seconds.", flush=True)
             time.sleep(5)
         except (URLError, OSError, ValueError):
             print("Connection failed. Retrying in 5 seconds.", flush=True)

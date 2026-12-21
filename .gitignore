@@ -12,3 +12,9 @@ Thumbs.db
 
 __pycache__/
 *.pyc
+
+salon.db
+salon.db-*
+*.db-journal
+*.db-wal
+*.db-shm
